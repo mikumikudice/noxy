@@ -33,10 +33,10 @@ Noxy is a powerful programming language designed for educational purposes and pr
 ## Installation
 
 ### Prerequisites
-
-- Python 3.13 or higher
-- LLVM (the project uses llvmlite for LLVM bindings)
-- GCC or compatible C compiler
+- uv python package and project manager. [download](https://github.com/astral-sh/uv)
+- Python 3.13 or higher. [download](https://www.python.org/)
+- LLVM (the project uses llvmlite for LLVM bindings). [download](https://llvm.org/)
+- GCC or compatible C compile. [download for gcc](https://gcc.gnu.org/)
 
 ### Setup
 
