@@ -55,19 +55,13 @@ uv sync
 
 ### Compiling and Running Programs
 
-First, compile the source code into an object file using the Noxy compiler:
+Compile the source code using the Noxy compiler using this command:
 
 ```bash
 uv run python compiler.py --compile <source_file.nx>
 ```
 
-Then link the generated object file with the casting functions written in C:
-
-```bash
-gcc -o programa.exe output.obj casting_functions.c
-```
-
-Run the executable:
+Then run the executable:
 
 ```bash
 ./programa.exe

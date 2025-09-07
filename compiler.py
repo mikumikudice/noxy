@@ -2,6 +2,7 @@
 # Compilador para a linguagem Noxy com tipagem estática
 
 import re
+import shutil
 import sys
 import os
 import importlib.util
@@ -6486,10 +6487,21 @@ if __name__ == "__main__":
             print(f"\nCódigo objeto gerado em '{output_file}'")
             
             if sys.platform == "win32":
-                print("\nPara criar executável no Windows:")
-                print("1. Com MinGW: gcc -mcmodel=large output.obj -o programa.exe")
-                print("2. Com Clang: clang output.obj -o programa.exe")
-                print("3. Com MSVC: cl output.obj /Fe:programa.exe")
+                if shutil.which("gcc"):
+                    os.system("gcc -mcmodel=large output.obj -o programa.exe")
+                elif shutil.which("clang"):
+                    os.system("clang output.obj -o programa.exe")
+                elif shutil.which("cl"):
+                    os.system("cl output.obj /Fe:programa.exe")
+                else:
+                    print("\nPara criar executável no Windows:")
+                    print("1. Com MinGW: gcc -mcmodel=large output.obj -o programa.exe")
+                    print("2. Com Clang: clang output.obj -o programa.exe")
+                    print("3. Com MSVC: cl output.obj /Fe:programa.exe")
+            elif shutil.which("gcc"):
+                os.system("gcc -mcmodel=large output.obj -o programa")
+            elif shutil.which("clang"):
+                os.system("clang output.obj -o programa")
             else:
                 print("\nPara criar executável: gcc output.o -o programa")
         else:
